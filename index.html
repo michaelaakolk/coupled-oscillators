@@ -278,7 +278,7 @@ function setView(v){
   $('gr').setAttribute('display',r?'inline':'none');
   $('gh').setAttribute('display',r?'none':'inline');
   $('tr').setAttribute('aria-selected',r);$('tf').setAttribute('aria-selected',!r);
-  $('mnote').textContent=r?'strobing the system after firing of 1':'sampling the system after every firing, of point 1 and of point 2';
+  $('mnote').textContent=r?'strobing the system after firing of 1':'strobing the system after every firing of 1 or 2';
   $('fl1').innerHTML=r?'r(φ) = h(h(φ))&emsp;returning map':'φ(n+1) = h(φ(n))';
   $('fl2').innerHTML='h(φ) = min{1, λ·(1 − φ)}&emsp;firing map';
   $('fl3').textContent=r?'r(φ) = min{1, max{0, λ²·φ − λ·(λ − 1)}}':'slope h′ = −λ: the fixed point attracts only if λ < 1';
