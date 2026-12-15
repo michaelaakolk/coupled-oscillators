@@ -147,6 +147,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
     <path id="hg" d="" fill="none" stroke="#1D9E75" stroke-width="1.5"/>
     <path id="hp" d="" fill="none" stroke="#7F77DD" stroke-width="1.5"/>
     <path id="ht" d="" fill="none" stroke="#1D9E75" stroke-width="1.5"/>
+    <path id="ht2" d="" fill="none" stroke="#1D9E75" stroke-width="1.5"/>
     <circle id="dh" cx="30" cy="270" r="4" fill="#1D9E75" display="none"/>
   </g>
   <circle id="fpc" cx="30" cy="270" r="6" fill="none" stroke="#D85A30" stroke-width="1.5"/>
@@ -199,8 +200,10 @@ function fcPush(k,v){
   var m=fc.xs.length;
   if(m>=1&&Math.abs(fc.xs[m-1]-v)<1e-12)return;
   if(m>=2){
-    var a=fc.xs[m-2],b=fc.xs[m-1],d='M'+px(a)+','+py(a)+' L'+px(a)+','+py(b)+' L'+px(b)+','+py(b)+' ';
-    if(fc.ks[m-1]===0)fc.sg+=d;else fc.sp+=d;
+    var a=fc.xs[m-2],b=fc.xs[m-1];
+    var dv='M'+px(a)+','+py(a)+' L'+px(a)+','+py(b)+' ',dd='M'+px(a)+','+py(b)+' L'+px(b)+','+py(b)+' ';
+    if(fc.ks[m-2]===0)fc.sg+=dv;else fc.sp+=dv;
+    if(fc.ks[m-1]===0)fc.sg+=dd;else fc.sp+=dd;
   }
   fc.xs.push(v);fc.ks.push(k);fc.dirty=true;
   if(m>=1)fc.T=performance.now();
@@ -249,16 +252,22 @@ function cwDraw(ts){
   dot.setAttribute('cx',px(e[0]));dot.setAttribute('cy',py(e[1]));dot.setAttribute('display','inline');
 }
 function fcDraw(ts){
-  var n=fc.xs.length,hg=$('hg'),hp=$('hp'),ht=$('ht'),dh=$('dh');
-  if(!n){hg.setAttribute('d','');hp.setAttribute('d','');ht.setAttribute('d','');dh.setAttribute('display','none');fc.dirty=false;return;}
+  var n=fc.xs.length,hg=$('hg'),hp=$('hp'),ht=$('ht'),ht2=$('ht2'),dh=$('dh');
+  if(!n){hg.setAttribute('d','');hp.setAttribute('d','');ht.setAttribute('d','');ht2.setAttribute('d','');dh.setAttribute('display','none');fc.dirty=false;return;}
   if(fc.dirty){hg.setAttribute('d',fc.sg);hp.setAttribute('d',fc.sp);fc.dirty=false;}
-  var e,col=fc.ks[n-1]===0?'#1D9E75':'#7F77DD';
-  if(n===1){ht.setAttribute('d','');e=[fc.xs[0],fc.xs[0]];col='#1D9E75';}
+  var G='#1D9E75',P='#7F77DD',e,col;
+  if(n===1){ht.setAttribute('d','');ht2.setAttribute('d','');e=[fc.xs[0],fc.xs[0]];col=fc.ks[0]===0?G:P;}
   else{
-    var a=fc.xs[n-2],b=fc.xs[n-1],t=Math.min(1,(ts-fc.T)/700),d;
-    if(t<0.5){e=[a,a+(b-a)*(t/0.5)];d='M'+px(a)+','+py(a)+' L'+px(e[0])+','+py(e[1]);}
-    else{e=[a+(b-a)*((t-0.5)/0.5),b];d='M'+px(a)+','+py(a)+' L'+px(a)+','+py(b)+' L'+px(e[0])+','+py(e[1]);}
-    ht.setAttribute('d',d);ht.setAttribute('stroke',col);
+    var a=fc.xs[n-2],b=fc.xs[n-1],ca=fc.ks[n-2]===0?G:P,cn=fc.ks[n-1]===0?G:P,t=Math.min(1,(ts-fc.T)/700);
+    if(t<0.5){
+      e=[a,a+(b-a)*(t/0.5)];
+      ht.setAttribute('d','M'+px(a)+','+py(a)+' L'+px(e[0])+','+py(e[1]));ht.setAttribute('stroke',ca);
+      ht2.setAttribute('d','');col=ca;
+    }else{
+      e=[a+(b-a)*((t-0.5)/0.5),b];
+      ht.setAttribute('d','M'+px(a)+','+py(a)+' L'+px(a)+','+py(b));ht.setAttribute('stroke',ca);
+      ht2.setAttribute('d','M'+px(a)+','+py(b)+' L'+px(e[0])+','+py(e[1]));ht2.setAttribute('stroke',cn);col=cn;
+    }
   }
   dh.setAttribute('cx',px(e[0]));dh.setAttribute('cy',py(e[1]));dh.setAttribute('fill',col);dh.setAttribute('display','inline');
 }
