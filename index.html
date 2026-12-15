@@ -52,6 +52,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
 .legend{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
 .mh{font-size:18px;font-weight:500;margin:28px 0 4px}
 .mnote{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.tabs{display:flex;gap:6px;margin:28px 0 8px}
+.tabs button{flex:1;font-size:16px;padding:8px 10px}
+.tabs button[aria-selected="true"]{background:var(--panel);font-weight:500;border-color:var(--text)}
 .legend-list{list-style:none;margin:12px 0 0;padding:0;font-size:14px;color:var(--muted);display:grid;gap:6px}
 .legend-list li{display:flex;align-items:center;gap:8px}
 .sw{width:12px;height:12px;border-radius:50%;flex:none}
@@ -66,6 +69,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
   main{max-width:860px}
   .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
   .colB .mh{margin-top:0}
+  .colB .tabs{margin-top:0}
 }
 </style>
 </head>
@@ -118,22 +122,34 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
 
 </section>
 <section class="colB">
-<h2 class="mh">Returning Map</h2>
-<p class="mnote">strobing the system after firing of 1</p>
-<div class="rinfo">
-  <div>r(φ) = h(h(φ))&emsp;returning map</div>
-  <div>h(φ) = min{1, λ·(1 − φ)}&emsp;firing map</div>
+<div class="tabs" role="tablist" aria-label="Choose the map">
+  <button id="tf" type="button" role="tab" aria-selected="true">Firing Map</button>
+  <button id="tr" type="button" role="tab" aria-selected="false">Returning Map</button>
 </div>
-<svg viewBox="0 0 300 300" role="img" aria-label="Cobweb diagram of the return map r(phi) with the diagonal and the fixed point">
+<p class="mnote" id="mnote">strobing the system after firing of 1</p>
+<div class="rinfo">
+  <div id="fl1">r(φ) = h(h(φ))&emsp;returning map</div>
+  <div id="fl2">h(φ) = min{1, λ·(1 − φ)}&emsp;firing map</div>
+</div>
+<svg viewBox="0 0 300 300" role="img" aria-label="Cobweb diagram of the selected map with the diagonal and the fixed point">
   <rect class="ring" x="30" y="10" width="260" height="260" fill="none" stroke-width="1"/>
   <line class="ring" x1="30" y1="270" x2="290" y2="10" stroke-width="1" stroke-dasharray="4 3"/>
-  <polyline id="rc" points="" fill="none" stroke="#D85A30" stroke-width="2"/>
-  <polyline id="cw0" points="" fill="none" stroke="#1D9E75" stroke-width="1.5"/>
-  <polyline id="cwt0" points="" fill="none" stroke="#1D9E75" stroke-width="1.5"/>
+  <g id="gr">
+    <polyline id="rc" points="" fill="none" stroke="#D85A30" stroke-width="2"/>
+    <polyline id="cw0" points="" fill="none" stroke="#1D9E75" stroke-width="1.5"/>
+    <polyline id="cwt0" points="" fill="none" stroke="#1D9E75" stroke-width="1.5"/>
+    <circle id="d0" cx="30" cy="270" r="4" fill="#1D9E75" display="none"/>
+    <circle cx="30" cy="270" r="6" fill="#7F77DD"/>
+    <circle cx="290" cy="10" r="6" fill="#7F77DD" fill-opacity="0.6"/>
+  </g>
+  <g id="gh" display="none">
+    <polyline id="hc" points="" fill="none" stroke="#D85A30" stroke-width="2"/>
+    <path id="hg" d="" fill="none" stroke="#1D9E75" stroke-width="1.5"/>
+    <path id="hp" d="" fill="none" stroke="#7F77DD" stroke-width="1.5"/>
+    <path id="ht" d="" fill="none" stroke="#1D9E75" stroke-width="1.5"/>
+    <circle id="dh" cx="30" cy="270" r="4" fill="#1D9E75" display="none"/>
+  </g>
   <circle id="fpc" cx="30" cy="270" r="6" fill="none" stroke="#D85A30" stroke-width="1.5"/>
-  <circle id="d0" cx="30" cy="270" r="4" fill="#1D9E75" display="none"/>
-  <circle cx="30" cy="270" r="6" fill="#7F77DD"/>
-  <circle cx="290" cy="10" r="6" fill="#7F77DD" fill-opacity="0.6"/>
   <text class="tick" x="26" y="284">0</text>
   <text class="tick" x="152" y="284">0.5</text>
   <text class="tick" x="286" y="284">1</text>
@@ -141,20 +157,20 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
   <text class="tick" x="6" y="144">0.5</text>
   <text class="tick" x="14" y="14">1</text>
   <text class="tick" x="150" y="298">φ</text>
-  <text class="tick" x="2" y="26">r</text>
+  <text class="tick" id="ylab" x="2" y="26">r</text>
 </svg>
-<ul class="legend-list">
+<ul class="legend-list" id="ll">
   <li><span class="sw" style="background:#7F77DD"></span>purple: point 1</li>
   <li><span class="sw" style="background:#1D9E75"></span>green: point 2</li>
   <li><span class="sw ring"></span>circle: fixed point φ*</li>
 </ul>
-<div class="rinfo fm"><div>r(φ) = min{1, max{0, λ²·φ − λ·(λ − 1)}}</div><div id="rl2"></div><div id="rl3"></div></div>
+<div class="rinfo fm"><div id="fl3">r(φ) = min{1, max{0, λ²·φ − λ·(λ − 1)}}</div><div id="rl2"></div><div id="rl3"></div></div>
 </section>
 </div>
 </main>
 
 <script>
-var TP=2*Math.PI,E=1e-9,th=0,wf=0.25,run=false,last=null,df=0.666666,pf=0,cnt=0,pct=10,pend=null,incd=false,stops=true,note='',dec=false,fresh=false,busy=false,initT=null;
+var TP=2*Math.PI,E=1e-9,th=0,wf=0.25,run=false,last=null,df=0.666666,pf=0,cnt=0,pct=10,pend=null,incd=false,stops=true,note='',dec=false,view='f',fresh=false,busy=false,initT=null;
 function $(i){return document.getElementById(i);}
 function lam(){return 1+(dec?-1:1)*pct/100;}
 function wd(){return dec?'decrease':'increase';}
@@ -176,7 +192,21 @@ function showSliders(){
 }
 function setRun(v){run=v;$('go').textContent=v?(stops?'Running…':'Pause'):'Start';}
 var cw=[{xs:[],T:0,s:'',dirty:true},{xs:[],T:0,s:'',dirty:true}];
+var fc={xs:[],ks:[],T:0,sg:'',sp:'',dirty:true};
+function fcClear(){fc.xs=[];fc.ks=[];fc.sg='';fc.sp='';fc.dirty=true;}
+function fcSeed(v){fc.xs=[v];fc.ks=[0];fc.sg='';fc.sp='';fc.dirty=true;}
+function fcPush(k,v){
+  var m=fc.xs.length;
+  if(m>=1&&Math.abs(fc.xs[m-1]-v)<1e-12)return;
+  if(m>=2){
+    var a=fc.xs[m-2],b=fc.xs[m-1],d='M'+px(a)+','+py(a)+' L'+px(a)+','+py(b)+' L'+px(b)+','+py(b)+' ';
+    if(fc.ks[m-1]===0)fc.sg+=d;else fc.sp+=d;
+  }
+  fc.xs.push(v);fc.ks.push(k);fc.dirty=true;
+  if(m>=1)fc.T=performance.now();
+}
 function cwPush(k){
+  fcPush(k,k===0?df:1-df);
   var c=cw[k],v=k===0?df:1-df,m=c.xs.length;
   if(m>=1&&Math.abs(c.xs[m-1]-v)<1e-12)return;
   if(m===0)c.s=px(v)+','+py(v);
@@ -188,8 +218,9 @@ function p1AtOne(){var m=(((th+pf*TP)%TP)+TP)%TP;return m<1e-6||m>TP-1e-6;}
 function cwSeed(c,v){c.xs=[v];c.s=px(v)+','+py(v);c.dirty=true;}
 function cwReset(){
   for(var q=0;q<2;q++){cw[q].xs=[];cw[q].s='';cw[q].dirty=true;}
-  if(cnt===0&&th===0){var L=lam();cwSeed(cw[0],df);cwSeed(cw[1],L>1e-4?Math.max(0,1-df/L):0);}
-  else if(p1AtOne()){cwSeed(cw[0],df);}
+  fcClear();
+  if(cnt===0&&th===0){var L=lam();cwSeed(cw[0],df);cwSeed(cw[1],L>1e-4?Math.max(0,1-df/L):0);fcSeed(df);}
+  else if(p1AtOne()){cwSeed(cw[0],df);fcSeed(df);}
 }
 function px(x){return (30+260*x).toFixed(1);}
 function py(y){return (270-260*y).toFixed(1);}
@@ -197,6 +228,8 @@ function updateCurve(){
   var L=lam(),fs=L/(1+L),rf=function(x){return Math.min(1,Math.max(0,L*L*x-L*(L-1)));};
   var x1=L>1e-4?Math.max(0,1-1/L):0,x2=L>1e-4?Math.min(1,(L*L-L+1)/(L*L)):1;
   $('rc').setAttribute('points',[0,x1,x2,1].map(function(x){return px(x)+','+py(rf(x));}).join(' '));
+  var hf=function(x){return Math.min(1,Math.max(0,L*(1-x)));};
+  $('hc').setAttribute('points',[0,x1,1].map(function(x){return px(x)+','+py(hf(x));}).join(' '));
   $('fpc').setAttribute('cx',px(fs));$('fpc').setAttribute('cy',py(fs));
   $('rl2').textContent='λ = 1 '+(dec?'−':'+')+' p/100 = '+L.toFixed(3)+'  (p = '+pct+' %)';
   $('rl3').textContent='φ* = λ/(1 + λ) = '+fs.toFixed(6);
@@ -214,6 +247,35 @@ function cwDraw(ts){
     tail.setAttribute('points',tp.map(function(P){return px(P[0])+','+py(P[1]);}).join(' '));
   }
   dot.setAttribute('cx',px(e[0]));dot.setAttribute('cy',py(e[1]));dot.setAttribute('display','inline');
+}
+function fcDraw(ts){
+  var n=fc.xs.length,hg=$('hg'),hp=$('hp'),ht=$('ht'),dh=$('dh');
+  if(!n){hg.setAttribute('d','');hp.setAttribute('d','');ht.setAttribute('d','');dh.setAttribute('display','none');fc.dirty=false;return;}
+  if(fc.dirty){hg.setAttribute('d',fc.sg);hp.setAttribute('d',fc.sp);fc.dirty=false;}
+  var e,col=fc.ks[n-1]===0?'#1D9E75':'#7F77DD';
+  if(n===1){ht.setAttribute('d','');e=[fc.xs[0],fc.xs[0]];col='#1D9E75';}
+  else{
+    var a=fc.xs[n-2],b=fc.xs[n-1],t=Math.min(1,(ts-fc.T)/700),d;
+    if(t<0.5){e=[a,a+(b-a)*(t/0.5)];d='M'+px(a)+','+py(a)+' L'+px(e[0])+','+py(e[1]);}
+    else{e=[a+(b-a)*((t-0.5)/0.5),b];d='M'+px(a)+','+py(a)+' L'+px(a)+','+py(b)+' L'+px(e[0])+','+py(e[1]);}
+    ht.setAttribute('d',d);ht.setAttribute('stroke',col);
+  }
+  dh.setAttribute('cx',px(e[0]));dh.setAttribute('cy',py(e[1]));dh.setAttribute('fill',col);dh.setAttribute('display','inline');
+}
+function setView(v){
+  if(v)view=v;
+  var r=view==='r';
+  $('gr').setAttribute('display',r?'inline':'none');
+  $('gh').setAttribute('display',r?'none':'inline');
+  $('tr').setAttribute('aria-selected',r);$('tf').setAttribute('aria-selected',!r);
+  $('mnote').textContent=r?'strobing the system after firing of 1':'sampling the system after every firing, of point 1 and of point 2';
+  $('fl1').innerHTML=r?'r(φ) = h(h(φ))&emsp;returning map':'φ(n+1) = h(φ(n))';
+  $('fl2').innerHTML='h(φ) = min{1, λ·(1 − φ)}&emsp;firing map';
+  $('fl3').textContent=r?'r(φ) = min{1, max{0, λ²·φ − λ·(λ − 1)}}':'slope h′ = −λ: the fixed point attracts only if λ < 1';
+  $('ylab').textContent=r?'r':'h';
+  $('ll').innerHTML=r?
+    '<li><span class="sw" style="background:#7F77DD"></span>purple: point 1</li><li><span class="sw" style="background:#1D9E75"></span>green: point 2</li><li><span class="sw ring"></span>circle: fixed point φ*</li>':
+    '<li><span class="sw" style="background:#1D9E75"></span>green: φ₁₂ after a firing of point 1</li><li><span class="sw" style="background:#7F77DD"></span>purple: φ₂₁ after a firing of point 2</li><li><span class="sw ring"></span>circle: fixed point φ*</li>';
 }
 var FL=0.125,postUntil=[0,0];
 function flashAt(hs,hit,ts){
@@ -271,12 +333,14 @@ function frame(ts){
   }
   arcBetween($('arc1'),a2,(1-df)*TP,32);arcBetween($('arc2'),a1,df*TP,48);
   $('a1v').textContent=(1-df).toFixed(6);$('a2v').textContent=df.toFixed(6);
-  cwDraw(ts);
+  cwDraw(ts);fcDraw(ts);
   requestAnimationFrame(frame);
 }
 $('p12').oninput=function(){df=Math.round(parseFloat(this.value)*100)/100;pend=null;incd=false;note='';cwReset();showSliders();};
 $('w').oninput=function(){wf=parseFloat(this.value);$('wo').textContent=wf.toFixed(2);};
 $('pc').oninput=function(){pct=parseInt(this.value,10);$('pco').textContent=pct+'%';updateCurve();cwReset();status();};
+$('tr').onclick=function(){setView('r');};
+$('tf').onclick=function(){setView('f');};
 $('md').onclick=function(){dec=!dec;setModeUI();updateCurve();cwReset();showSliders();};
 $('go').onclick=function(){
   if(busy)return;
@@ -324,7 +388,7 @@ $('rs').onclick=function(){
   $('sp').textContent='Stops: on';$('sp').setAttribute('aria-pressed','true');
   setRun(false);showSliders();
 };
-setModeUI();updateCurve();cwReset();
+setModeUI();updateCurve();cwReset();setView();
 showSliders();
 requestAnimationFrame(frame);
 </script>
